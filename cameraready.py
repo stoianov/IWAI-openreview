@@ -186,6 +186,10 @@ def download_cameraready_parallel(client,submissions,YEAR):
 
     print('DONE')
 
+def export_cameraready_list():
+    pass
+
+
 def get_edit_dates(client, submission):
     """Return edit timestamps for the current PPTX/PDF attachment values.
     OpenReview timestamps the note edits, not the stored attachment itself, so
@@ -323,9 +327,9 @@ def notify_missing_presentations(client, submissions, dryrun=True):
     print(f"Presentation upload reminders for {len(notified)} submissions")
 
 
-
 if __name__ == '__main__':
     #download_cameraready_serial()
-    #download_cameraready_parallel(client, submissions, YEAR)
-    download_presentations_parallel(client, submissions, YEAR)
+    download_cameraready_parallel(client, submissions, YEAR)
+    export_cameraready_list(client)
+    #download_presentations_parallel(client, submissions, YEAR)
     #notify_missing_presentations(client, submissions, dryrun=True)
